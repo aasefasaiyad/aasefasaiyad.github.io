@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saiyad Aasefa — QA &amp; Full-Stack Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A1730;
+  --surface:#0F2140;
+  --surface-raised:#132A4D;
+  --line:#2A4A7A;
+  --text:#F4F1E6;
+  --text-dim:#C7CBD6;
+  --text-faint:#8993A8;
+  --gold:#6FA8FF;
+  --gold-dim:#4A7FD6;
+  --teal:#7FB8FF;
+  --teal-dim:#5590E0;
+  --pass-bg:#16305A;
+  --pass-text:#B9D4FF;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--gold);color:#0A1730;}
+a{color:var(--gold);text-decoration:none;transition:color 0.15s ease;}
+a:hover{text-decoration:none;color:var(--teal);}
+.wrap{max-width:920px;margin:0 auto;padding:0 28px;}
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12.5px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--teal);
+}
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:500;color:var(--text);}
+
+/* HERO */
+header{
+  padding:90px 0 60px;
+  border-bottom:1px solid var(--line);
+  position:relative;
+}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;}
+h1{font-size:clamp(38px,6vw,58px);line-height:1.05;letter-spacing:-0.01em;}
+.role-line{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:17px;
+  color:var(--gold);
+  margin-top:18px;
+  min-height:26px;
+}
+.role-line::after{
+  content:'';
+  display:inline-block;
+  width:9px;height:18px;
+  background:var(--gold);
+  margin-left:3px;
+  vertical-align:-3px;
+  animation:blink 1s step-end infinite;
+}
+@keyframes blink{50%{opacity:0;}}
+.summary{max-width:620px;margin-top:26px;color:var(--text-dim);font-size:15.5px;}
+.contact-row{
+  display:flex;flex-wrap:wrap;gap:8px 10px;
+  margin-top:30px;
+}
+.contact-pill{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12.5px;
+  color:var(--text-dim);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:6px 14px;
+  transition:border-color 0.15s ease;
+}
+.contact-pill:hover{border-color:var(--gold);}
+.contact-pill a{color:var(--text-dim);}
+.contact-pill a:hover{color:var(--gold);}
+
+/* SECTION generic */
+section{padding:64px 0;border-bottom:1px solid var(--line);}
+.section-head{display:flex;align-items:baseline;gap:14px;margin-bottom:34px;}
+.section-num{font-family:'IBM Plex Mono',monospace;color:var(--text-faint);font-size:13px;}
+h2{font-size:26px;}
+
+/* SKILLS */
+.skill-suite{
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--surface);
+  overflow:hidden;
+}
+.skill-row{
+  display:grid;
+  grid-template-columns:170px 1fr;
+  gap:18px;
+  padding:16px 20px;
+  border-bottom:1px solid var(--line);
+  align-items:start;
+}
+.skill-row:last-child{border-bottom:none;}
+.skill-label{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12.5px;
+  color:var(--teal);
+  text-transform:uppercase;
+  letter-spacing:0.04em;
+  padding-top:4px;
+}
+.tag-group{display:flex;flex-wrap:wrap;gap:8px;}
+.tag{
+  font-size:13px;
+  color:var(--pass-text);
+  background:var(--pass-bg);
+  border:1px solid #2C4E85;
+  border-radius:6px;
+  padding:4px 10px;
+  font-family:'IBM Plex Mono',monospace;
+  transition:border-color 0.15s ease;
+}
+.tag:hover{border-color:var(--teal);}
+
+/* PROJECTS - test report cards */
+.project-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:26px 26px 22px;
+  margin-bottom:20px;
+  transition:border-color 0.2s ease, transform 0.2s ease;
+}
+.project-card:hover{border-color:var(--gold-dim);transform:translateY(-2px);}
+.project-card:last-child{margin-bottom:0;}
+.report-top{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.project-card h3{font-size:20px;}
+.status-stamp{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11.5px;
+  color:var(--pass-text);
+  background:var(--pass-bg);
+  border:1px solid #2C4E85;
+  border-radius:5px;
+  padding:4px 10px;
+  white-space:nowrap;
+  letter-spacing:0.03em;
+}
+.stack-line{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12.5px;
+  color:var(--gold-dim);
+  margin-bottom:14px;
+}
+.project-card ul{list-style:none;color:var(--text-dim);font-size:14.5px;}
+.project-card li{padding-left:18px;position:relative;margin-bottom:7px;}
+.project-card li::before{
+  content:'—';
+  position:absolute;left:0;color:var(--text-faint);
+}
+
+/* CERTS + EDU two-col */
+.two-col{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;}
+@media(max-width:720px){.two-col{grid-template-columns:1fr;}}
+.cert-item{
+  display:flex;justify-content:space-between;gap:12px;
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+  font-size:14.5px;
+}
+.cert-item:last-child{border-bottom:none;}
+.cert-date{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text-faint);white-space:nowrap;}
+.edu-item{margin-bottom:22px;}
+.edu-item:last-child{margin-bottom:0;}
+.edu-item h3{font-size:16px;margin-bottom:3px;}
+.edu-meta{font-size:13.5px;color:var(--text-dim);}
+.edu-score{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12.5px;color:var(--teal);margin-top:3px;
+}
+
+/* FOOTER */
+footer{padding:56px 0 70px;text-align:center;}
+footer h2{margin-bottom:12px;}
+footer p{color:var(--text-dim);max-width:460px;margin:0 auto 26px;font-size:15px;}
+.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
+.footer-links a{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:13px;
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:9px 18px;
+  color:var(--text);
+  transition:border-color 0.15s ease, color 0.15s ease;
+}
+.footer-links a:hover{border-color:var(--gold);color:var(--gold);text-decoration:none;}
+.fine-print{margin-top:50px;font-size:12px;color:var(--text-faint);font-family:'IBM Plex Mono',monospace;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <div class="eyebrow">// portfolio.run()</div>
+        <h1>Saiyad Aasefa</h1>
+        <div class="role-line" id="roleText"></div>
+      </div>
+    </div>
+    <p class="summary">Final-year B.Tech (Agricultural Information Technology) student who tests software as carefully as she builds it — manual and automation QA on one side, hands-on development across Python/Flask, ASP.NET, and PHP fundamentals on the other. Most comfortable where a working app meets a solid test plan.</p>
+    <div class="contact-row">
+      <span class="contact-pill">Anand, Gujarat, India</span>
+      <span class="contact-pill"><a href="tel:+917016083548">+91 7016083548</a></span>
+      <span class="contact-pill"><a href="mailto:aasefasaiyad648@gmail.com">aasefasaiyad648@gmail.com</a></span>
+      <span class="contact-pill"><a href="#" onclick="return false;">LinkedIn</a></span>
+      <span class="contact-pill"><a href="#" onclick="return false;">GitHub</a></span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="section-num">01</span><h2>Skill suite</h2></div>
+    <div class="skill-suite">
+      <div class="skill-row">
+        <div class="skill-label">Manual QA</div>
+        <div class="tag-group">
+          <span class="tag">SDLC</span><span class="tag">STLC</span><span class="tag">Test case design</span>
+          <span class="tag">Functional testing</span><span class="tag">Regression testing</span><span class="tag">Defect reporting</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label">Automation &amp; API</div>
+        <div class="tag-group">
+          <span class="tag">Selenium WebDriver</span><span class="tag">XPath</span><span class="tag">Explicit waits</span>
+          <span class="tag">Postman</span><span class="tag">GET / POST validation</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label">Languages</div>
+        <div class="tag-group">
+          <span class="tag">Python</span><span class="tag">C#</span><span class="tag">PHP (fundamentals)</span>
+          <span class="tag">SQL</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label">Frameworks</div>
+        <div class="tag-group">
+          <span class="tag">Flask</span><span class="tag">Django</span><span class="tag">ASP.NET</span>
+          <span class="tag">.NET Core</span><span class="tag">Entity Framework</span><span class="tag">ADO.NET</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label">Data &amp; DB</div>
+        <div class="tag-group">
+          <span class="tag">MySQL</span><span class="tag">SQLite</span><span class="tag">SQL Server</span>
+          <span class="tag">Database design</span><span class="tag">CRUD validation</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label">Tools</div>
+        <div class="tag-group">
+          <span class="tag">Git / GitHub</span><span class="tag">Jira</span><span class="tag">Trello</span>
+          <span class="tag">VS Code</span><span class="tag">Visual Studio 2022</span><span class="tag">Agile / Scrum</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="section-num">02</span><h2>Project test reports</h2></div>
+
+    <div class="project-card">
+      <div class="report-top">
+        <h3>KCC — Kisan Call Center Chatbot</h3>
+        <span class="status-stamp">✓ deployed &amp; verified</span>
+      </div>
+      <div class="stack-line">Python · Flask · SQLite</div>
+      <ul>
+        <li>Built a Flask-based chatbot for farmers, from backend logic to database design to the user-facing interface.</li>
+        <li>Implemented registration, login, and secure session handling — then manually tested every flow to catch bugs before deployment.</li>
+        <li>Validated query-response logic against a structured knowledge base for correct answers across varied user inputs.</li>
+        <li>Reviewed the interface for usability with non-technical, farmer end users in mind.</li>
+      </ul>
+    </div>
+
+    <div class="project-card">
+      <div class="report-top">
+        <h3>Agmarknet Data Scraper Automation</h3>
+        <span class="status-stamp">✓ automation stable</span>
+      </div>
+      <div class="stack-line">Selenium · Python · SQLite</div>
+      <ul>
+        <li>Automated the Agmarknet web application end-to-end with Selenium WebDriver.</li>
+        <li>Scripted dropdown selection, commodity-group selection, search interactions, and table-data extraction.</li>
+        <li>Used XPath locators with explicit waits to keep the automation reliable across runs.</li>
+        <li>Extracted commodity price and arrival data into an SQLite database.</li>
+      </ul>
+    </div>
+
+    <div class="project-card">
+      <div class="report-top">
+        <h3>Online Examination System</h3>
+        <span class="status-stamp">✓ results verified</span>
+      </div>
+      <div class="stack-line">ASP.NET · C# · SQL Server</div>
+      <ul>
+        <li>Developed the portal — student login, exam flow, and admin dashboard — and tested it across multiple scenarios.</li>
+        <li>Verified automated result generation against expected outcomes for accuracy.</li>
+        <li>Designed and checked relational database integrity for student records and question banks.</li>
+      </ul>
+    </div>
+
+    <div class="project-card">
+      <div class="report-top">
+        <h3>Pest &amp; Disease Detection Web App</h3>
+        <span class="status-stamp">✓ logic validated</span>
+      </div>
+      <div class="stack-line">ASP.NET · C# · Microsoft SQL Server · HTML · CSS</div>
+      <ul>
+        <li>Engineered a database-driven app that matches plant symptoms against SQL records to recommend treatments.</li>
+        <li>Implemented structured search and a user feedback loop to improve recommendation accuracy.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two-col">
+    <div>
+      <div class="section-head"><span class="section-num">03</span><h2>Certifications</h2></div>
+      <div>
+        <div class="cert-item"><span>SQL (Basic) — HackerRank</span><span class="cert-date">Aug 2026</span></div>
+        <div class="cert-item"><span>Introduction to Generative AI Studio</span><span class="cert-date">Jul 2026</span></div>
+        <div class="cert-item"><span>Google Ads for Beginners</span><span class="cert-date">Jul 2026</span></div>
+        <div class="cert-item"><span>Introduction to Jira</span><span class="cert-date">—</span></div>
+        <div class="cert-item"><span>Python for Beginners</span><span class="cert-date">Jan 2026</span></div>
+        <div class="cert-item"><span>ICAR Ag Techathon 2026 (SSIP)</span><span class="cert-date">2026</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="section-head"><span class="section-num">04</span><h2>Education</h2></div>
+      <div class="edu-item">
+        <h3>B.Tech, Agricultural Information Technology</h3>
+        <div class="edu-meta">College of Agricultural Information Technology, Anand</div>
+        <div class="edu-meta">Expected June 2027</div>
+        <div class="edu-score">CGPA 6.39 / 10</div>
+      </div>
+      <div class="edu-item">
+        <h3>Class XII — GSHEB</h3>
+        <div class="edu-meta">Sardar Vallabhbhai Patel High School, Anand · 2023</div>
+        <div class="edu-score">53%</div>
+      </div>
+      <div class="edu-item">
+        <h3>Class X — GSEB</h3>
+        <div class="edu-meta">Sardar Vallabhbhai Patel High School, Anand · 2021</div>
+        <div class="edu-score">78%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>Open to QA / Software Testing, Python, .NET, and PHP internships or entry-level roles — and always happy to talk about where testing meets building.</p>
+    <div class="footer-links">
+      <a href="mailto:aasefasaiyad648@gmail.com">Email</a>
+      <a href="tel:+917016083548">Call</a>
+      <a href="#" onclick="return false;">LinkedIn</a>
+      <a href="#" onclick="return false;">GitHub</a>
+    </div>
+    <div class="fine-print">English · Hindi · Gujarati</div>
+  </div>
+</footer>
+
+<script>
+const roles = ["QA / Software Testing Intern", "Python Developer", ".NET Developer", "PHP Developer"];
+const el = document.getElementById('roleText');
+let ri = 0, ci = 0, deleting = false;
+
+function tick(){
+  const word = roles[ri];
+  if(!deleting){
+    ci++;
+    el.textContent = word.slice(0, ci);
+    if(ci === word.length){ deleting = true; setTimeout(tick, 1400); return; }
+  } else {
+    ci--;
+    el.textContent = word.slice(0, ci);
+    if(ci === 0){ deleting = false; ri = (ri+1) % roles.length; }
+  }
+  setTimeout(tick, deleting ? 35 : 65);
+}
+tick();
+</script>
+
+</body>
+</html>
